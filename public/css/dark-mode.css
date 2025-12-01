@@ -1,0 +1,528 @@
+/* Dark Mode Styles for Voice Member System */
+:root {
+    /* Light mode colors (default) */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8f9fa;
+    --bg-tertiary: #e9ecef;
+    --text-primary: #212529;
+    --text-secondary: #6c757d;
+    --text-muted: #adb5bd;
+    --border-color: #dee2e6;
+    --card-bg: #ffffff;
+    --navbar-bg: #343a40;
+    --sidebar-bg: #212529;
+    --table-stripe: #f8f9fa;
+    --modal-bg: #ffffff;
+    --input-bg: #ffffff;
+    --btn-primary: #0d6efd;
+    --btn-secondary: #6c757d;
+    --btn-success: #198754;
+    --btn-danger: #dc3545;
+    --btn-warning: #ffc107;
+    --btn-info: #0dcaf0;
+    --shadow: rgba(0, 0, 0, 0.15);
+
+    /* Status Colors - Consistent across all components */
+    --status-issue-color: #dc3545;
+    --status-issue-bg: #f8d7da;
+    --status-issue-border: #f5c2c7;
+    --status-issue-text: #842029;
+
+    --status-followup-color: #ffc107;
+    --status-followup-bg: #fff3cd;
+    --status-followup-border: #ffecb5;
+    --status-followup-text: #664d03;
+
+    --status-close-color: #198754;
+    --status-close-bg: #d1e7dd;
+    --status-close-border: #badbcc;
+    --status-close-text: #0f5132;
+}
+
+/* Dark mode colors */
+[data-theme="dark"] {
+    --bg-primary: #1a1a1a;
+    --bg-secondary: #2d2d2d;
+    --bg-tertiary: #3d3d3d;
+    --text-primary: #ffffff;
+    --text-secondary: #b0b0b0;
+    --text-muted: #808080;
+    --border-color: #4d4d4d;
+    --card-bg: #2d2d2d;
+    --navbar-bg: #1a1a1a;
+    --sidebar-bg: #151515;
+    --table-stripe: #333333;
+    --modal-bg: #2d2d2d;
+    --input-bg: #3d3d3d;
+    --btn-primary: #4dabf7;
+    --btn-secondary: #868e96;
+    --btn-success: #51cf66;
+    --btn-danger: #ff6b6b;
+    --btn-warning: #ffd43b;
+    --btn-info: #74c0fc;
+    --shadow: rgba(0, 0, 0, 0.5);
+
+    /* Status Colors for Dark Mode - Enhanced visibility */
+    --status-issue-color: #ff6b6b;
+    --status-issue-bg: rgba(255, 107, 107, 0.15);
+    --status-issue-border: #ff6b6b;
+    --status-issue-text: #ffffff;
+
+    --status-followup-color: #ffd43b;
+    --status-followup-bg: rgba(255, 212, 59, 0.15);
+    --status-followup-border: #ffd43b;
+    --status-followup-text: #000000;
+
+    --status-close-color: #51cf66;
+    --status-close-bg: rgba(81, 207, 102, 0.15);
+    --status-close-border: #51cf66;
+    --status-close-text: #ffffff;
+}
+
+/* ================================
+   DARK MODE TOGGLE NAVBAR STYLES
+   ================================ */
+
+/* Mobile responsiveness for navbar theme toggle */
+@media (max-width: 576px) {
+    .navbar .form-check-input {
+        transform: scale(0.9);
+    }
+
+    /* Ensure both nav-items stay inline */
+    .navbar-nav {
+        flex-direction: row !important;
+        align-items: center !important;
+    }
+
+    /* Proper flex alignment for nav items */
+    .navbar .nav-item {
+        display: flex;
+        align-items: center;
+    }
+
+    /* Reduce margin on toggle container */
+    .navbar .nav-item.me-2 {
+        margin-right: 0.5rem !important;
+    }
+}
+
+/* Tablet and up - normal spacing */
+@media (min-width: 577px) {
+    .navbar .nav-item.me-2 {
+        margin-right: 0.75rem !important;
+    }
+}
+
+/* Bootstrap form switch styling for navbar */
+.navbar .form-check.form-switch {
+    margin-bottom: 0;
+    min-height: auto;
+}
+
+.navbar .form-check-input {
+    margin-top: 0;
+    vertical-align: middle;
+}
+
+/* Ensure proper alignment in navbar */
+.navbar .nav-item.dropdown.dropup {
+    align-items: center;
+}
+
+/* ================================
+   BASE COMPONENT STYLES
+   ================================ */
+
+/* Body */
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Cards */
+.card {
+    background-color: var(--card-bg);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+}
+
+.card-header {
+    background-color: var(--bg-secondary);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+.card-footer {
+    background-color: var(--bg-secondary);
+    border-color: var(--border-color);
+}
+
+/* Tables */
+.table {
+    color: var(--text-primary);
+}
+
+.table th {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+.table td {
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: var(--table-stripe);
+}
+
+/* Forms */
+.form-control {
+    background-color: var(--input-bg);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+.form-control:focus {
+    background-color: var(--input-bg);
+    border-color: var(--btn-primary);
+    color: var(--text-primary);
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+/* Modals */
+.modal-content {
+    background-color: var(--modal-bg);
+    color: var(--text-primary);
+}
+
+.modal-header {
+    border-color: var(--border-color);
+}
+
+.modal-footer {
+    border-color: var(--border-color);
+}
+
+/* Dropdowns */
+.dropdown-menu {
+    background-color: var(--card-bg);
+    border-color: var(--border-color);
+}
+
+.dropdown-item {
+    color: var(--text-primary);
+}
+
+.dropdown-item:hover {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+/* Status badges */
+.status-issue {
+    background-color: var(--status-issue-bg) !important;
+    color: var(--status-issue-text) !important;
+    border: 1px solid var(--status-issue-border) !important;
+}
+
+.status-followup {
+    background-color: var(--status-followup-bg) !important;
+    color: var(--status-followup-text) !important;
+    border: 1px solid var(--status-followup-border) !important;
+}
+
+.status-close {
+    background-color: var(--status-close-bg) !important;
+    color: var(--status-close-text) !important;
+    border: 1px solid var(--status-close-border) !important;
+}
+
+/* Bootstrap form switch dark mode styling */
+[data-theme="dark"] .form-check-input:checked {
+    background-color: #51cf66;
+    border-color: #51cf66;
+}
+
+[data-theme="dark"] .form-check-input {
+    background-color: #6c757d;
+    border-color: #6c757d;
+}
+
+[data-theme="dark"] .form-check-input:focus {
+    border-color: #51cf66;
+    box-shadow: 0 0 0 0.25rem rgba(81, 207, 102, 0.25);
+}
+
+/* ================================
+   BOOTSTRAP OVERRIDE STYLES
+   ================================ */
+
+/* Override Bootstrap's hard-coded background classes in dark mode */
+[data-theme="dark"] .bg-light {
+    background-color: var(--bg-secondary) !important;
+    color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .bg-white {
+    background-color: var(--card-bg) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Ensure proper text color inheritance for elements inside bg-light/bg-white */
+[data-theme="dark"] .bg-light *,
+[data-theme="dark"] .bg-white * {
+    color: inherit;
+}
+
+/* Special handling for text-muted inside overridden backgrounds */
+[data-theme="dark"] .bg-light .text-muted,
+[data-theme="dark"] .bg-white .text-muted {
+    color: var(--text-secondary) !important;
+}
+
+/* Ensure links in footer maintain proper dark mode styling */
+[data-theme="dark"] footer a {
+    color: var(--text-secondary) !important;
+    text-decoration: none;
+}
+
+[data-theme="dark"] footer a:hover {
+    color: var(--text-primary) !important;
+}
+
+/* ================================
+   TABLE DARK MODE IMPROVEMENTS
+   ================================ */
+
+/* Enhanced table styling for better dark mode visibility */
+[data-theme="dark"] .table {
+    --bs-table-bg: transparent;
+    --bs-table-striped-bg: var(--table-stripe);
+    --bs-table-hover-bg: var(--bg-tertiary);
+    --bs-table-border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+/* Ensure table headers are properly styled */
+[data-theme="dark"] .table thead th {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+/* Fix alternating row colors to ensure text visibility */
+[data-theme="dark"] .table-striped > tbody > tr:nth-of-type(odd) > td {
+    background-color: var(--table-stripe);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .table-striped > tbody > tr:nth-of-type(even) > td {
+    background-color: transparent;
+    color: var(--text-primary);
+}
+
+/* Ensure all table cells have proper text color */
+[data-theme="dark"] .table td,
+[data-theme="dark"] .table th {
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+/* ================================
+   LOADING INDICATOR IMPROVEMENTS
+   ================================ */
+
+/* Ensure loading indicators work properly in dark mode */
+[data-theme="dark"] .spinner-border {
+    color: var(--btn-primary);
+}
+
+/* ================================
+   MODAL IMPROVEMENTS
+   ================================ */
+
+/* Ensure modal headers with bg-light work in dark mode */
+[data-theme="dark"] .modal-header.bg-light {
+    background-color: var(--bg-secondary) !important;
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+/* ================================
+   FORM IMPROVEMENTS
+   ================================ */
+
+/* Ensure form controls maintain proper styling */
+[data-theme="dark"] .form-control:focus {
+    background-color: var(--input-bg);
+    border-color: var(--btn-primary);
+    color: var(--text-primary);
+    box-shadow: 0 0 0 0.2rem rgba(77, 171, 247, 0.25);
+}
+
+[data-theme="dark"] .form-select {
+    background-color: var(--input-bg);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .form-select:focus {
+    background-color: var(--input-bg);
+    border-color: var(--btn-primary);
+    color: var(--text-primary);
+    box-shadow: 0 0 0 0.2rem rgba(77, 171, 247, 0.25);
+}
+
+/* ================================
+   DASHBOARD CARDS BACKGROUND STYLES
+   ================================ */
+
+/* Dashboard Cards with Status-based Backgrounds */
+.card-fixed-bg {
+    border: none;
+    color: white;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+    overflow: hidden;
+    position: relative;
+}
+
+.card-fixed-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 50%, transparent 100%);
+    pointer-events: none;
+}
+
+.card-fixed-bg:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* Issue Card - Red Theme */
+.bg-issue {
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+    border-left: 4px solid #a93226;
+}
+
+[data-theme="dark"] .bg-issue {
+    background: linear-gradient(135deg, #e74c3c 0%, #d32f2f 100%);
+    border-left: 4px solid #b71c1c;
+}
+
+/* Follow Up Card - Yellow Theme */
+.bg-followup {
+    background: linear-gradient(135deg, #f1c40f 0%, #f39c12 100%);
+    border-left: 4px solid #e6b800;
+}
+
+[data-theme="dark"] .bg-followup {
+    background: linear-gradient(135deg, #ffeb3b 0%, #ffc107 100%);
+    border-left: 4px solid #ff8f00;
+}
+
+/* Close Card - Green Theme */
+.bg-close {
+    background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+    border-left: 4px solid #1e8449;
+}
+
+[data-theme="dark"] .bg-close {
+    background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+    border-left: 4px solid #2e7d32;
+}
+
+/* Info/Categories Card - Blue Theme */
+.bg-info {
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    border-left: 4px solid #2471a3;
+}
+
+[data-theme="dark"] .bg-info {
+    background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+    border-left: 4px solid #1565c0;
+}
+
+/* Card Body Styling */
+.card-fixed-bg .card-body {
+    position: relative;
+    z-index: 2;
+    padding: 1.5rem;
+}
+
+/* Card Title */
+.card-fixed-bg .card-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+    opacity: 0.9;
+}
+
+/* Card Numbers */
+.card-fixed-bg h4 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1;
+}
+
+/* Card Icons */
+.card-fixed-bg .card-icon {
+    position: relative;
+    z-index: 1;
+}
+
+.card-fixed-bg .card-icon i {
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .card-fixed-bg .card-body {
+        padding: 1.25rem;
+    }
+
+    .card-fixed-bg h4 {
+        font-size: 2rem;
+    }
+
+    .card-fixed-bg .card-icon i {
+        font-size: 1.5rem !important;
+    }
+}
+
+/* Animation for count updates */
+.card-fixed-bg h4 {
+    transition: all 0.3s ease;
+}
+
+.card-fixed-bg h4.updating {
+    transform: scale(1.1);
+}
+
+/* Subtle pattern overlay for more depth */
+.card-fixed-bg::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:
+        radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 1;
+}

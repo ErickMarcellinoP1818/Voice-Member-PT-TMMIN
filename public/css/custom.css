@@ -1,0 +1,78 @@
+/* Bottom navbar styles */
+.navbar.fixed-bottom {
+    height: 56px;
+    z-index: 1040;
+    box-shadow: 0px -2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Make the sidenav layout use flexbox and take full height */
+#layoutSidenav {
+    display: flex;
+    min-height: 100%;
+}
+
+/* Set up the content area to use flexbox for sticky footer */
+#layoutSidenav #layoutSidenav_content {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 56px;
+}
+
+/* Make the main content area grow to push footer down */
+#layoutSidenav #layoutSidenav_content main {
+    flex: 1 0 auto;
+}
+
+/* Make the sidebar taller to accommodate the bottom navbar */
+#layoutSidenav #layoutSidenav_nav {
+    padding-bottom: 56px;
+}
+
+/* Style the dropdown to open upward */
+.dropup .dropdown-menu {
+    top: auto;
+    bottom: 100%;
+    margin-top: 0;
+    margin-bottom: 0.125rem;
+}
+
+/* Update the sidebar toggle button styling */
+#sidebarToggle {
+    padding: 6px;
+    border-radius: 4px;
+}
+
+#sidebarToggle:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Adjust the footer to account for the bottom navbar */
+
+/* Logo container in sidebar - proper styling */
+.sb-sidenav-logo {
+    padding-top: 15px;
+    text-align: center;
+    background-color: #212529;
+}
+
+.sb-sidenav-logo img {
+    max-width: 80%;
+    height: auto;
+    max-height: 60px;
+}
+
+/* On mobile, add more padding */
+@media (max-width: 768px) {
+    /* #layoutSidenav #layoutSidenav_content {
+        padding-bottom: 76px;
+    }
+
+    footer.py-4 {
+        margin-bottom: 76px;
+    } */
+
+    .sb-sidenav-logo img {
+        max-width: 70%;
+        max-height: 50px;
+    }
+}
